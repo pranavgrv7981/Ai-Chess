@@ -1,0 +1,245 @@
+/* ── Root ──────────────────────────────────────────────────────────────── */
+.root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Georgia', serif;
+}
+
+/* ── Chess board background ─────────────────────────────────────────────── */
+.bgBoard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  /* Slight rotation gives depth like chess.com */
+  transform: rotate(-8deg) scale(1.25);
+  transform-origin: center center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bgSquare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bgLight {
+  background-color: #f0d9b5;
+}
+
+.bgDark {
+  background-color: #b58863;
+}
+
+.bgPiece {
+  font-size: 72px;
+  opacity: 0.25;
+  user-select: none;
+  animation: floatPiece 6s ease-in-out infinite alternate;
+}
+
+.bgPiece:nth-child(odd) {
+  animation-duration: 8s;
+  animation-delay: -3s;
+}
+
+@keyframes floatPiece {
+  from { transform: translateY(0px); }
+  to   { transform: translateY(-12px); }
+}
+
+/* ── Dark overlay ───────────────────────────────────────────────────────── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 10, 0.88) 0%,
+    rgba(20, 15, 5, 0.82) 50%,
+    rgba(10, 10, 10, 0.88) 100%
+  );
+  z-index: 1;
+}
+
+/* ── Content ────────────────────────────────────────────────────────────── */
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* ── Logo ───────────────────────────────────────────────────────────────── */
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logoIcon {
+  font-size: 3.5rem;
+  color: #f0c040;
+  filter: drop-shadow(0 0 12px rgba(240, 192, 64, 0.5));
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(240, 192, 64, 0.5)); }
+  50%       { filter: drop-shadow(0 0 24px rgba(240, 192, 64, 0.9)); }
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: #f5f0e8;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #c8b89a;
+  letter-spacing: 0.2em;
+  margin: -1.2rem 0 0;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.cards {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  min-width: 200px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  font-family: inherit;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  filter: brightness(1.1);
+}
+
+.card:active {
+  transform: translateY(-2px);
+}
+
+.cardPrimary {
+  background: linear-gradient(135deg, #769656, #557a3c);
+  box-shadow: 0 8px 32px rgba(118, 150, 86, 0.45);
+  color: #fff;
+}
+
+.cardSecondary {
+  background: linear-gradient(135deg, #4a6fa5, #2e4d7a);
+  box-shadow: 0 8px 32px rgba(74, 111, 165, 0.45);
+  color: #fff;
+}
+
+.cardLocal {
+  background: linear-gradient(135deg, #b58863, #8b5e3c);
+  box-shadow: 0 8px 32px rgba(181, 136, 99, 0.45);
+  color: #fff;
+}
+
+.cardAI {
+  background: linear-gradient(135deg, #7c4dab, #4f2d7a);
+  box-shadow: 0 8px 32px rgba(124, 77, 171, 0.45);
+  color: #fff;
+}
+
+.cardIcon {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.cardDesc {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+/* ── Mode picker ────────────────────────────────────────────────────────── */
+.modeWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.modeHeading {
+  font-size: 1rem;
+  color: #c8b89a;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.backBtn {
+  background: none;
+  border: 1px solid rgba(200, 184, 154, 0.4);
+  color: #c8b89a;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.05em;
+}
+
+.backBtn:hover {
+  border-color: #c8b89a;
+  color: #f5f0e8;
+  background: rgba(200, 184, 154, 0.1);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .cards {
+    flex-direction: column;
+  }
+  .card {
+    min-width: 260px;
+    padding: 1.5rem 2rem;
+  }
+  .title {
+    font-size: 2rem;
+  }
+}

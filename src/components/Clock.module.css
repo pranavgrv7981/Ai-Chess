@@ -1,0 +1,56 @@
+.clocks {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.face {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: all 0.2s;
+  opacity: 0.5;
+}
+
+.face.active {
+  opacity: 1;
+  border-color: var(--accent-dim);
+  background: var(--surface-raised);
+}
+
+.face.low {
+  border-color: rgba(220, 80, 60, 0.6);
+  background: rgba(220, 80, 60, 0.07);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.75; }
+}
+
+.playerLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.face.low .time {
+  color: #e05540;
+}

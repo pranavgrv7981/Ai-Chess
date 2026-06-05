@@ -1,0 +1,50 @@
+.bar {
+  position: relative;
+  width: 18px;
+  flex-shrink: 0;
+  height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  background: #111;
+  cursor: default;
+  align-self: stretch;
+}
+
+.black {
+  background: #1a1a1a;
+  transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.white {
+  background: #e8e4d8;
+  transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  flex: 1;
+}
+
+.label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 2px 0;
+}
+
+.labelBottom {
+  bottom: 4px;
+  color: #333;
+}
+
+.labelTop {
+  top: 4px;
+  color: #ccc;
+}

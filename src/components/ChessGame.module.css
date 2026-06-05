@@ -1,0 +1,91 @@
+.layout {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1060px;
+}
+
+/* ── Eval bar ────────────────────────────────────────────────────── */
+.evalWrapper {
+  flex-shrink: 0;
+  width: 18px;
+  height: min(560px, calc(100vw - 2rem));
+  display: flex;
+  align-items: stretch;
+}
+
+/* ── Board column ────────────────────────────────────────────────── */
+.boardColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.boardWrapper {
+  position: relative;
+  width: min(540px, calc(100vw - 5rem));
+  aspect-ratio: 1;
+}
+
+/* ── Side panel ──────────────────────────────────────────────────── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 200px;
+  height: min(560px, calc(100vw - 2rem));
+  overflow: hidden;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 820px) {
+  .layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .evalWrapper {
+    display: none; /* hide eval bar on mobile, it goes inside panel */
+  }
+
+  .panel {
+    width: min(540px, calc(100vw - 2rem));
+    height: auto;
+  }
+}
+
+/* ── Thinking overlay ────────────────────────────────────────────── */
+.thinkingOverlay {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(17,18,16,0.92);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+.thinkingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1s infinite;
+}
